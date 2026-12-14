@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eaf6ff"><meta name="description" content="Hydro water reminder and hydration tracker">
+  <title>Hydro – Water Tracker</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar"><div class="brand"><div class="drop">💧</div><div><div class="brand-name">Hydro</div><div class="brand-sub">A little water, a better day.</div></div></div><button id="settingsOpen" class="icon-btn" aria-label="Settings">⚙</button></header>
+    <main>
+      <section class="hero card">
+        <div class="eyebrow">TODAY'S HYDRATION</div>
+        <div class="progress-wrap"><svg class="progress" viewBox="0 0 220 220" aria-label="Daily water progress"><circle class="track" cx="110" cy="110" r="91"/><circle id="progressRing" class="value" cx="110" cy="110" r="91"/></svg><div class="progress-center"><div class="water-icon">💧</div><div class="amount" id="consumed">0</div><div class="muted">of <span id="goalLabel">2,500</span> ml</div></div></div>
+        <div class="progress-caption"><strong id="percent">0%</strong><span id="remaining">2,500 ml remaining</span></div>
+        <div class="bar"><div id="barFill"></div></div>
+      </section>
+      <section class="card add-card"><div class="section-head"><div><div class="eyebrow">QUICK ADD</div><h2>Log your water</h2></div><span class="glass">🥛</span></div><div class="quick-grid"><button class="quick" data-amount="100"><span>💧</span><b>100 ml</b></button><button class="quick" data-amount="200"><span>🥤</span><b>200 ml</b></button><button class="quick" data-amount="250"><span>🥛</span><b>250 ml</b></button><button class="quick" data-amount="500"><span>🧴</span><b>500 ml</b></button></div><div class="custom-row"><input id="customAmount" type="number" min="1" max="5000" inputmode="numeric" placeholder="Custom amount (ml)"><button id="addCustom" class="primary">Add water</button></div></section>
+      <section class="card reminder-card"><div class="section-head"><div><div class="eyebrow">YOUR ROUTINE</div><h2>Water reminders</h2></div><span class="bell">🔔</span></div><div class="reminder-info"><div><strong id="intervalLabel">Every 90 minutes</strong><small id="scheduleLabel">09:00 – 23:00</small></div><span id="reminderStatus" class="status">ON</span></div><div class="reminder-actions"><button id="toggleReminders" class="secondary">Pause reminders</button><button id="testReminder" class="text-btn">Test notification</button></div><p class="hint">Reminders are scheduled on this device and can arrive while Hydro is closed. Allow notifications when Android asks.</p></section>
+      <section class="card history-card"><div class="section-head"><div><div class="eyebrow">TODAY</div><h2>Recent intake</h2></div><button id="clearDay" class="text-btn">Clear day</button></div><div id="history" class="history-list"><div class="empty">No water logged yet. Start with a glass! 💙</div></div></section>
+    </main>
+    <nav class="bottom-nav"><div class="nav-item active">⌂<small>Today</small></div><div class="nav-item" id="navStats">▥<small>Stats</small></div><div class="nav-item" id="navSettings">⚙<small>Settings</small></div></nav>
+  </div>
+  <div id="settingsModal" class="modal hidden"><div class="sheet"><div class="sheet-head"><div><div class="eyebrow">PERSONALIZE HYDRO</div><h2>Settings</h2></div><button class="icon-btn" id="settingsClose">✕</button></div><label>Daily water goal (ml)<input id="goalInput" type="number" min="250" max="10000" value="2500"></label><label>Reminder interval<select id="intervalInput"><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90" selected>90 minutes</option><option value="120">120 minutes</option></select></label><div class="two-col"><label>Wake-up time<input id="startInput" type="time" value="09:00"></label><label>Sleep time<input id="endInput" type="time" value="23:00"></label></div><button id="saveSettings" class="primary full">Save settings</button><p class="hint">Your data stays on this device. Daily goals are personal estimates; adjust them to your needs.</p></div></div>
+  <div id="statsModal" class="modal hidden"><div class="sheet"><div class="sheet-head"><div><div class="eyebrow">YOUR PROGRESS</div><h2>7-day overview</h2></div><button class="icon-btn" id="statsClose">✕</button></div><div id="weeklyStats" class="stats-grid"></div><p class="hint">History is stored locally on this device.</p></div></div>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="app.js"></script>
+</body></html>
